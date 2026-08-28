@@ -64,10 +64,10 @@
       --navy: #111827;
       --navy-mid: #1E2A44;
       --accent: #4DA3FF;
+      --tagline: #AEE2FB;
       --text: #F5F7FA;
       --muted: #9FB0C9;
-      --lockup: 56px;
-      --lockup: clamp(56px, 8.5vw, 92px);
+      --lockup: clamp(56px, min(13.46vw, 24vh), 268px);
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -131,14 +131,15 @@
 
     .lockup {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 20px;
-      gap: clamp(16px, 2.6vw, 28px);
+      gap: calc(var(--lockup) * 0.25);
     }
 
     .mark {
       width: auto;
-      height: var(--lockup);
+      height: calc(var(--lockup) * 0.794);
+      margin-top: calc(var(--lockup) * 0.079);
       flex: none;
       color: var(--text);
       filter: drop-shadow(0 0 28px rgba(77, 163, 255, 0.28));
@@ -176,37 +177,40 @@
     .tagline {
       max-width: 22ch;
       font-size: 19px;
-      font-size: clamp(17px, 2.1vw, 22px);
+      font-size: clamp(17px, min(3.075vw, 6vh), 62px);
       font-weight: 400;
       line-height: 1.45;
-      color: var(--accent);
+      color: var(--tagline);
     }
 
     .cta a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 12px 30px;
-      border: 1px solid rgba(126, 186, 255, 0.55);
+      min-height: 52px;
+      padding: 14px 36px;
+      border: 1px solid #7EBAFF;
       border-radius: 999px;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 500;
+      color: #07111F;
+      font-size: 16px;
+      font-weight: 600;
       letter-spacing: 0.03em;
       text-decoration: none;
-      background: rgba(77, 163, 255, 0.07);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      background: var(--accent);
+      box-shadow: 0 10px 30px rgba(77, 163, 255, 0.18);
+      transition: background-color 0.25s ease, border-color 0.25s ease,
+        box-shadow 0.25s ease, transform 0.25s ease;
     }
 
     .cta a:hover {
-      background: rgba(77, 163, 255, 0.16);
-      border-color: rgba(126, 186, 255, 0.9);
+      background: #7EBAFF;
+      border-color: #AEE2FB;
+      box-shadow: 0 12px 34px rgba(77, 163, 255, 0.26);
       transform: translateY(-1px);
     }
 
     .cta a:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 3px solid var(--tagline);
       outline-offset: 3px;
     }
 
@@ -248,11 +252,18 @@
     }
 
     @media (max-width: 560px) {
+      :root { --lockup: 56px; }
       .lockup {
         flex-direction: column;
+        align-items: center;
         gap: 18px;
       }
+      .mark {
+        height: var(--lockup);
+        margin-top: 0;
+      }
       .wordmark { align-items: center; }
+      .tagline { font-size: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -365,6 +376,25 @@
           if (p.x < 0 || p.x > w) p.vx *= -1;
           if (p.y < 0 || p.y > h) p.vy *= -1;
         }
+
+        /* Keep the moving and reduced-motion frames equally calm behind the
+           identity and its one action. Clearing after the field is painted
+           also removes connecting lines that merely cross these zones. */
+        const quietPadding = Math.min(28, Math.max(18, w * 0.015));
+        const quietElements = document.querySelectorAll('.lockup, .tagline, .cta a');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = '#000';
+        for (const element of quietElements) {
+          const rect = element.getBoundingClientRect();
+          ctx.fillRect(
+            rect.left - quietPadding,
+            rect.top - quietPadding,
+            rect.width + quietPadding * 2,
+            rect.height + quietPadding * 2
+          );
+        }
+        ctx.restore();
       }
 
       function loop() {
@@ -410,6 +440,9 @@
       }
 
       rebuild();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(rebuild);
+      }
     })();
   </script>
 </body>
