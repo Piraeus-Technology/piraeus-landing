@@ -3,209 +3,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Piraeus Technology — Software for modern life</title>
-  <meta name="description" content="Piraeus Technology builds software for modern life.">
-  <meta property="og:title" content="Piraeus Technology">
-  <meta property="og:description" content="Software for modern life">
+  <meta name="description" content="Piraeus Technology is an independent software studio building thoughtful, well-made apps for modern life.">
+  <link rel="canonical" href="https://piraeus.app/">
+  <meta name="theme-color" content="#0A0F1C">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:site_name" content="Piraeus Technology">
+  <meta property="og:title" content="Piraeus Technology — Software for modern life">
+  <meta property="og:description" content="An independent software studio building thoughtful, well-made apps for modern life.">
   <meta property="og:image" content="https://piraeus.app/og-image.png">
-  <meta property="og:url" content="https://piraeus.app">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="The Piraeus Technology logo on a dark navy background">
+  <meta property="og:url" content="https://piraeus.app/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231E2A44'/><text x='32' y='42' text-anchor='middle' font-family='Inter,Arial' font-size='32' font-weight='600' fill='white'>P</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="Piraeus Technology — Software for modern life">
+  <meta name="twitter:description" content="An independent software studio building thoughtful, well-made apps for modern life.">
+  <meta name="twitter:image" content="https://piraeus.app/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Piraeus Technology",
+    "url": "https://piraeus.app/",
+    "logo": "https://piraeus.app/apple-touch-icon.png",
+    "image": "https://piraeus.app/og-image.png",
+    "email": "contact@piraeus.app",
+    "description": "An independent software studio building thoughtful, well-made apps for modern life.",
+    "sameAs": ["https://github.com/Piraeus-Technology"]
+  }
+  </script>
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* The same-origin preload shortens Inter's swap window, but the lockup still
+       grows 369.98px to 389.75px with a delayed font (CLS: 0.000314 desktop,
+       0.000584 at 390px). font-display: optional is the lever for exactly zero
+       late-swap shift, at the cost of leaving some visits on the fallback face. */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('/fonts/inter-latin-var.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --ink: #0A0F1C;
+      --navy: #111827;
+      --navy-mid: #1E2A44;
+      --accent: #4DA3FF;
+      --text: #F5F7FA;
+      --muted: #9FB0C9;
+      --lockup: 56px;
+      --lockup: clamp(56px, 8.5vw, 92px);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { color-scheme: dark; }
 
     body {
-      font-family: 'Inter', -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-      background: #111827;
-      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--ink);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Ambient background ---------- */
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 110% 70% at 50% -5%, rgba(77, 163, 255, 0.16), transparent 62%),
+        radial-gradient(ellipse 80% 60% at 12% 108%, rgba(30, 42, 68, 0.85), transparent 68%),
+        radial-gradient(circle at 50% 42%, rgba(30, 42, 68, 0.55), transparent 58%),
+        linear-gradient(180deg, #0B1120 0%, var(--ink) 58%, #070B14 100%);
+    }
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 40%, rgba(4, 7, 14, 0.75) 100%);
+    }
+
+    #constellation {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ---------- Stage ---------- */
+
+    .stage {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      background: #111827;
-    }
-
-    .hero-bg img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 100%;
-      height: auto;
-      mask-image: radial-gradient(ellipse 90% 80% at center, black 50%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 80% at center, black 50%, transparent 100%);
-    }
-
-    @media (min-width: 769px) {
-      .hero-bg img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        mask-image: none;
-        -webkit-mask-image: none;
-      }
-    }
-
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    .content {
-      position: fixed;
-      bottom: 48px;
-      left: 0;
-      right: 0;
-      z-index: 2;
+      gap: 32px;
+      gap: clamp(24px, 4vh, 40px);
+      padding: 48px 24px;
+      padding: clamp(32px, 7vw, 72px) clamp(20px, 6vw, 48px);
       text-align: center;
     }
 
-    @media (max-width: 768px) {
-      .content {
-        bottom: 120px;
-      }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      gap: clamp(16px, 2.6vw, 28px);
     }
 
-    /* Fade in animation */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeIn 1s ease-out forwards;
+    .mark {
+      width: auto;
+      height: var(--lockup);
+      flex: none;
+      color: var(--text);
+      filter: drop-shadow(0 0 28px rgba(77, 163, 255, 0.28));
     }
 
-    .fade-in-delay-1 { animation-delay: 0.3s; }
-    .fade-in-delay-2 { animation-delay: 0.6s; }
-
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-weight: 700;
+      line-height: 1;
     }
 
-    .contact {
-      opacity: 0;
-      animation: fadeIn 1s ease-out 1s forwards;
+    .wordmark__name {
+      font-size: calc(var(--lockup) * 0.82);
+      letter-spacing: -0.025em;
     }
 
-    .contact a {
-      color: #4DA3FF;
-      text-decoration: none;
-      font-size: 14px;
+    .wordmark__sub {
+      align-self: stretch;
+      margin-top: calc(var(--lockup) * 0.16);
+      font-size: calc(var(--lockup) * 0.2);
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      /* letter-spacing leaves a trailing gap after the last glyph, so a centred run
+         sits left of true centre. Widening the box by that same amount puts the glyphs
+         back over the name. Measured on rendered pixels: -1.9px residual (glyph side
+         bearings) with this line, -5.8px without it. */
+      margin-right: -0.42em;
+      color: var(--text);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      max-width: 22ch;
+      font-size: 19px;
+      font-size: clamp(17px, 2.1vw, 22px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--accent);
+    }
+
+    .cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 30px;
+      border: 1px solid rgba(126, 186, 255, 0.55);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.03em;
-      padding: 10px 28px;
-      border: 1px solid rgba(77, 163, 255, 0.3);
-      border-radius: 999px;
-      transition: all 0.3s ease;
+      text-decoration: none;
+      background: rgba(77, 163, 255, 0.07);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .contact a:hover {
-      background: rgba(77, 163, 255, 0.1);
-      border-color: rgba(77, 163, 255, 0.6);
+    .cta a:hover {
+      background: rgba(77, 163, 255, 0.16);
+      border-color: rgba(126, 186, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .cta a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .site-footer {
+      padding: 0 24px 28px;
+      padding: 0 24px clamp(20px, 4vh, 36px);
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    /* ---------- Entrance ---------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* The footer is flush with the viewport edge, so it fades in place instead
+       of translating below the document and flashing a scrollbar. */
+    .reveal-fade {
+      opacity: 0;
+      animation: reveal-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .reveal-1 { animation-delay: 0.10s; }
+    .reveal-2 { animation-delay: 0.28s; }
+    .reveal-3 { animation-delay: 0.46s; }
+    .reveal-4 { animation-delay: 0.64s; }
+
+    @keyframes reveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reveal-fade {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 560px) {
+      .lockup {
+        flex-direction: column;
+        gap: 18px;
+      }
+      .wordmark { align-items: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-fade {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .cta a { transition: none; }
+      .cta a:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="hero-bg"><img src="hero.png" alt=""></div>
-  <canvas id="network"></canvas>
+  <div class="backdrop"></div>
+  <canvas id="constellation" aria-hidden="true"></canvas>
 
-  <div class="content">
-    <div class="contact">
-      <a href="mailto:contact@piraeus.app">Contact Us</a>
+  <main class="stage">
+    <div class="lockup reveal reveal-1">
+      <svg class="mark" viewBox="0 0 248 233" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M0 48 L232 0 L248 0 L248 233 L108 233 L108 212 L215 212 L215 20 L0 55 Z M0 67 H86 V231 H0 Z"/>
+      </svg>
+      <h1 class="wordmark">
+        <span class="wordmark__name">Piraeus</span>
+        <span class="wordmark__sub">Technology</span>
+      </h1>
     </div>
-  </div>
+
+    <p class="tagline reveal reveal-2">Software for modern life</p>
+
+    <p class="cta reveal reveal-3">
+      <a href="mailto:contact@piraeus.app">Contact us</a>
+    </p>
+  </main>
+
+  <footer class="site-footer reveal-fade reveal-4">
+    <p>© Piraeus Technology</p>
+  </footer>
 
   <script>
-    const canvas = document.getElementById('network');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let w, h;
+    (function () {
+      const canvas = document.getElementById('constellation');
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
+      let particles = [];
+      let w = 0, h = 0;
+      let frame = null;
 
-    function init() {
-      resize();
-      particles = [];
-      const count = Math.min(Math.floor((w * h) / 15000), 80);
-      for (let i = 0; i < count; i++) {
-        particles.push({
+      function layout() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seed() {
+        const count = Math.min(Math.floor((w * h) / 16000), 70);
+        particles = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          r: Math.random() * 2 + 1,
-        });
+          vx: (Math.random() - 0.5) * 0.26,
+          vy: (Math.random() - 0.5) * 0.26,
+          r: Math.random() * 1.7 + 0.9,
+        }));
       }
-    }
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
+      function render(move) {
+        ctx.clearRect(0, 0, w, h);
+        const linkDist = Math.min(190, Math.max(120, w * 0.16));
 
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 180) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(77, 163, 255, ${0.1 * (1 - dist / 180)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < linkDist) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = 'rgba(77, 163, 255, ' + (0.11 * (1 - dist / linkDist)).toFixed(3) + ')';
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
           }
         }
-      }
 
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(77, 163, 255, ${0.2 + p.r * 0.1})`;
-        ctx.fill();
-
-        if (p.r > 2) {
+        for (const p of particles) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-          grad.addColorStop(0, 'rgba(77, 163, 255, 0.12)');
-          grad.addColorStop(1, 'rgba(77, 163, 255, 0)');
-          ctx.fillStyle = grad;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(126, 186, 255, ' + (0.22 + p.r * 0.09).toFixed(3) + ')';
           ctx.fill();
-        }
 
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
+          if (p.r > 2) {
+            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+            glow.addColorStop(0, 'rgba(77, 163, 255, 0.13)');
+            glow.addColorStop(1, 'rgba(77, 163, 255, 0)');
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+            ctx.fillStyle = glow;
+            ctx.fill();
+          }
+
+          if (!move) continue;
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
       }
 
-      requestAnimationFrame(draw);
-    }
+      function loop() {
+        render(true);
+        frame = requestAnimationFrame(loop);
+      }
 
-    window.addEventListener('resize', resize);
-    init();
-    draw();
+      function stop() {
+        if (frame !== null) {
+          cancelAnimationFrame(frame);
+          frame = null;
+        }
+      }
+
+      function start() {
+        stop();
+        if (reduceMotion.matches) {
+          render(false);
+        } else {
+          frame = requestAnimationFrame(loop);
+        }
+      }
+
+      function rebuild() {
+        layout();
+        seed();
+        start();
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(rebuild, 150);
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      if (typeof reduceMotion.addEventListener === 'function') {
+        reduceMotion.addEventListener('change', start);
+      }
+
+      rebuild();
+    })();
   </script>
 </body>
 </html>

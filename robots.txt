@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://piraeus.app/sitemap.xml
