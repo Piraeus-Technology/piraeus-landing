@@ -26,6 +26,10 @@
         U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
+    :root {
+      --accent: #4DA3FF;
+      --tagline: #AEE2FB;
+    }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { color-scheme: dark; }
     body {
@@ -49,15 +53,25 @@
     h1 { font-size: 32px; font-size: clamp(24px, 4vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
     p { color: #9FB0C9; font-size: 16px; line-height: 1.5; max-width: 34ch; }
     a {
-      display: inline-flex; align-items: center; min-height: 46px; padding: 12px 30px;
-      border: 1px solid rgba(126, 186, 255, 0.55); border-radius: 999px;
-      background: rgba(77, 163, 255, 0.07);
-      color: #F5F7FA; font-size: 15px; font-weight: 500; text-decoration: none;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 14px 36px;
+      border: 1px solid #7EBAFF; border-radius: 999px;
+      background: var(--accent); box-shadow: 0 10px 30px rgba(77, 163, 255, 0.18);
+      color: #07111F; font-size: 16px; font-weight: 600; letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease,
+        box-shadow 0.25s ease, transform 0.25s ease;
     }
-    a:hover { background: rgba(77, 163, 255, 0.16); border-color: rgba(126, 186, 255, 0.9); }
-    a:focus-visible { outline: 2px solid #4DA3FF; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+    a:hover {
+      background: #7EBAFF; border-color: #AEE2FB;
+      box-shadow: 0 12px 34px rgba(77, 163, 255, 0.26);
+      transform: translateY(-1px);
+    }
+    a:focus-visible { outline: 3px solid var(--tagline); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      a { transition: none; }
+      a:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
