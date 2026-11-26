@@ -1,6 +1,6 @@
-/* The preload starts Inter early. The embedded Inter subset below keeps the
-   site's text visible with matching metrics on Android, Linux, macOS and other
-   systems without relying on installed fonts. Swap applies the full face. */
+/* The embedded Inter subset covers the current copy. The full face loads on
+   demand for characters outside the subset that it supports. Swap keeps those
+   characters visible while the full face loads. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -42,7 +42,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Inter Embedded', sans-serif;
+  font-family: 'Inter Embedded', 'Inter', sans-serif;
   background-color: var(--ink);
   color: var(--text);
   font-size: 1rem;
