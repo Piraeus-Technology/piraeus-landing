@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Piraeus Technology — Software for modern life</title>
-  <meta name="description" content="Piraeus Technology is an independent software studio building thoughtful, well-made apps for modern life.">
+  <meta name="description" content="Piraeus Technology is an independent software studio making apps for language learning, travel and everyday life: TabiTabi, Flippi, Selpaca, VocabGo and more.">
   <link rel="canonical" href="https://piraeus.app/">
   <meta name="theme-color" content="#0A0F1C">
   <meta name="color-scheme" content="dark">
@@ -44,10 +44,9 @@
   </script>
 
   <style>
-    /* The same-origin preload shortens Inter's swap window, but the lockup still
-       grows 369.98px to 389.75px with a delayed font (CLS: 0.000314 desktop,
-       0.000584 at 390px). font-display: optional is the lever for exactly zero
-       late-swap shift, at the cost of leaving some visits on the fallback face. */
+    /* The same-origin preload shortens Inter's swap window; it does not remove it.
+       font-display: optional is the lever for exactly zero late-swap shift, at the
+       cost of leaving some visits on the fallback face. */
     @font-face {
       font-family: 'Inter';
       font-style: normal;
@@ -61,79 +60,527 @@
 
     :root {
       --ink: #0A0F1C;
-      --navy: #111827;
+      --surface: #0D1424;
       --navy-mid: #1E2A44;
       --accent: #4DA3FF;
+      --accent-hi: #7EBAFF;
       --tagline: #AEE2FB;
       --text: #F5F7FA;
       --muted: #9FB0C9;
-      --lockup: clamp(56px, min(13.46vw, 24vh), 268px);
+      --line: rgba(159, 176, 201, 0.14);
+      --line-strong: rgba(159, 176, 201, 0.26);
+      --header-h: 64px;
+      --gutter: 20px;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     html { color-scheme: dark; }
 
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
       background-color: var(--ink);
       color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      grid-template-rows: 1fr auto;
       overflow-x: hidden;
     }
 
-    /* ---------- Ambient background ---------- */
+    img, svg { display: block; }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 110% 70% at 50% -5%, rgba(77, 163, 255, 0.16), transparent 62%),
-        radial-gradient(ellipse 80% 60% at 12% 108%, rgba(30, 42, 68, 0.85), transparent 68%),
-        radial-gradient(circle at 50% 42%, rgba(30, 42, 68, 0.55), transparent 58%),
-        linear-gradient(180deg, #0B1120 0%, var(--ink) 58%, #070B14 100%);
+    ul { list-style: none; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--tagline);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
-    .backdrop::after {
-      content: "";
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    @media (min-width: 640px) {
+      :root { --gutter: 32px; }
+    }
+
+    .skip-link {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 40%, rgba(4, 7, 14, 0.75) 100%);
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #07111F;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: none; }
+
+    /* ---------- Header ---------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 15, 28, 0.8);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--header-h);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand__mark {
+      width: auto;
+      height: 22px;
+      color: var(--text);
+    }
+
+    .brand__rest {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      /* Let the last link's text, not its hover padding, meet the container edge. */
+      margin-right: -12px;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      background: rgba(159, 176, 201, 0.08);
+    }
+
+    @media (max-width: 479px) {
+      .brand__rest { display: none; }
+      .nav { margin-right: -9px; }
+      .nav a { padding: 0 9px; }
+    }
+
+    /* Smallest phones: the mark alone carries the brand (the link keeps its
+       aria-label). */
+    @media (max-width: 359px) {
+      .brand__text { display: none; }
+    }
+
+    /* ---------- Buttons ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 30px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease,
+        box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn--primary {
+      border-color: var(--accent-hi);
+      color: #07111F;
+      background: var(--accent);
+      box-shadow: 0 10px 30px rgba(77, 163, 255, 0.18);
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-hi);
+      border-color: var(--tagline);
+      box-shadow: 0 12px 34px rgba(77, 163, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .btn--secondary {
+      border-color: var(--line-strong);
+      color: var(--text);
+      background: rgba(10, 15, 28, 0.4);
+    }
+
+    .btn--secondary:hover {
+      border-color: rgba(174, 226, 251, 0.5);
+      background: rgba(77, 163, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: clamp(88px, 15vh, 168px) 0 clamp(96px, 16vh, 176px);
+      text-align: center;
+      background:
+        radial-gradient(ellipse 110% 75% at 50% -10%, rgba(77, 163, 255, 0.17), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 50% 45%, rgba(30, 42, 68, 0.5), transparent 100%),
+        linear-gradient(180deg, #0B1120 0%, var(--ink) 100%);
     }
 
     #constellation {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: -1;
       width: 100%;
       height: 100%;
+      -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
     }
 
-    /* ---------- Stage ---------- */
-
-    .stage {
+    .hero__inner {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 32px;
-      gap: clamp(24px, 4vh, 40px);
-      padding: 48px 24px;
-      padding: clamp(32px, 7vw, 72px) clamp(20px, 6vw, 48px);
-      text-align: center;
     }
 
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border: 1px solid rgba(174, 226, 251, 0.28);
+      border-radius: 999px;
+      background: rgba(10, 15, 28, 0.55);
+      color: var(--tagline);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Keeps the pill on one line down to a 320px phone. */
+    @media (max-width: 359px) {
+      .eyebrow { padding: 6px 12px; font-size: 12px; letter-spacing: 0.05em; }
+    }
+
+    .hero h1 {
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 24px;
+      font-size: clamp(40px, 6.6vw, 76px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .hero__lede {
+      width: fit-content;
+      max-width: 36em;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.6vw, 20px);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    @media (max-width: 420px) {
+      .hero__actions { flex-direction: column; align-self: stretch; }
+    }
+
+    /* ---------- Sections ---------- */
+
+    .section {
+      padding: clamp(72px, 10vw, 120px) 0;
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section--alt {
+      background: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .section-head { max-width: 40em; }
+
+    .section-head h2,
+    .about h2,
+    .contact h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 17px;
+      text-wrap: pretty;
+    }
+
+    /* ---------- Apps ---------- */
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    @media (min-width: 640px) {
+      .app-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    }
+
+    @media (min-width: 960px) {
+      .app-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(30, 42, 68, 0.32);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .app-card:hover {
+      border-color: rgba(77, 163, 255, 0.34);
+      background: rgba(30, 42, 68, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .app-card__head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-card__icon {
+      flex: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      box-shadow: 0 0 0 1px rgba(245, 247, 250, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-card h3 {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .app-card__kind {
+      margin-top: 2px;
+      color: var(--tagline);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .app-card__desc {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .app-card__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .app-card__links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .app-card__links a::after {
+      content: "↗";
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .app-card__links a:hover {
+      border-color: rgba(77, 163, 255, 0.6);
+      background: rgba(77, 163, 255, 0.12);
+    }
+
+    /* ---------- About ---------- */
+
+    .about__grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .about__grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 64px;
+      }
+    }
+
+    .about__body p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .about__body p + p { margin-top: 18px; }
+
+    .about__body p:first-child {
+      color: var(--text);
+      font-size: clamp(19px, 1.9vw, 22px);
+      line-height: 1.55;
+    }
+
+    /* ---------- Contact ---------- */
+
+    .contact__panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(40px, 7vw, 72px) clamp(24px, 5vw, 64px);
+      border: 1px solid rgba(77, 163, 255, 0.22);
+      border-radius: 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 90% 90% at 50% 0%, rgba(77, 163, 255, 0.14), transparent 70%),
+        rgba(30, 42, 68, 0.3);
+    }
+
+    .contact__panel p {
+      max-width: 32em;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 17px;
+      text-wrap: balance;
+    }
+
+    .contact__panel .btn { margin-top: 32px; }
+
+    .contact__address {
+      margin-top: 14px;
+      color: var(--tagline);
+      font-size: 15px;
+      font-weight: 500;
+      user-select: all;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      padding: 48px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .site-footer__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+    }
+
+    .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav a:hover { color: var(--text); }
+
+    .site-footer__legal {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Brand lockup. Proportions are the measured brand reference: the mark's TOP
+       aligns with the name's and it hangs below the baseline. */
     .lockup {
+      --lockup: 44px;
       display: flex;
       align-items: flex-start;
-      gap: 20px;
       gap: calc(var(--lockup) * 0.25);
+      color: var(--text);
     }
 
     .mark {
@@ -142,7 +589,6 @@
       margin-top: calc(var(--lockup) * 0.079);
       flex: none;
       color: var(--text);
-      filter: drop-shadow(0 0 28px rgba(77, 163, 255, 0.28));
     }
 
     .wordmark {
@@ -169,58 +615,8 @@
          back over the name. Measured on rendered pixels: -1.9px residual (glyph side
          bearings) with this line, -5.8px without it. */
       margin-right: -0.42em;
-      color: var(--text);
       text-align: center;
       text-transform: uppercase;
-    }
-
-    .tagline {
-      max-width: 22ch;
-      font-size: 19px;
-      font-size: clamp(17px, min(3.075vw, 6vh), 62px);
-      font-weight: 400;
-      line-height: 1.45;
-      color: var(--tagline);
-    }
-
-    .cta a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 14px 36px;
-      border: 1px solid #7EBAFF;
-      border-radius: 999px;
-      color: #07111F;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      background: var(--accent);
-      box-shadow: 0 10px 30px rgba(77, 163, 255, 0.18);
-      transition: background-color 0.25s ease, border-color 0.25s ease,
-        box-shadow 0.25s ease, transform 0.25s ease;
-    }
-
-    .cta a:hover {
-      background: #7EBAFF;
-      border-color: #AEE2FB;
-      box-shadow: 0 12px 34px rgba(77, 163, 255, 0.26);
-      transform: translateY(-1px);
-    }
-
-    .cta a:focus-visible {
-      outline: 3px solid var(--tagline);
-      outline-offset: 3px;
-    }
-
-    .site-footer {
-      padding: 0 24px 28px;
-      padding: 0 24px clamp(20px, 4vh, 36px);
-      text-align: center;
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--muted);
     }
 
     /* ---------- Entrance ---------- */
@@ -231,88 +627,267 @@
       animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* The footer is flush with the viewport edge, so it fades in place instead
-       of translating below the document and flashing a scrollbar. */
-    .reveal-fade {
-      opacity: 0;
-      animation: reveal-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .reveal-1 { animation-delay: 0.10s; }
-    .reveal-2 { animation-delay: 0.28s; }
-    .reveal-3 { animation-delay: 0.46s; }
-    .reveal-4 { animation-delay: 0.64s; }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.18s; }
+    .reveal-3 { animation-delay: 0.31s; }
+    .reveal-4 { animation-delay: 0.44s; }
 
     @keyframes reveal {
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes reveal-fade {
-      to { opacity: 1; }
-    }
-
-    @media (max-width: 560px) {
-      :root { --lockup: 56px; }
-      .lockup {
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-      }
-      .mark {
-        height: var(--lockup);
-        margin-top: 0;
-      }
-      .wordmark { align-items: center; }
-      .tagline { font-size: 17px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .reveal,
-      .reveal-fade {
+      .reveal {
         opacity: 1;
         transform: none;
         animation: none;
       }
-      .cta a { transition: none; }
-      .cta a:hover { transform: none; }
+      .btn, .app-card, .app-card__links a, .nav a, .footer-nav a { transition: none; }
+      .btn:hover, .app-card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="backdrop"></div>
-  <canvas id="constellation" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <main class="stage">
-    <div class="lockup reveal reveal-1">
-      <svg class="mark" viewBox="0 0 248 233" fill="currentColor" aria-hidden="true" focusable="false">
-        <path d="M0 48 L232 0 L248 0 L248 233 L108 233 L108 212 L215 212 L215 20 L0 55 Z M0 67 H86 V231 H0 Z"/>
-      </svg>
-      <h1 class="wordmark">
-        <span class="wordmark__name">Piraeus</span>
-        <span class="wordmark__sub">Technology</span>
-      </h1>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Piraeus Technology home">
+        <svg class="brand__mark" viewBox="0 0 248 233" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M0 48 L232 0 L248 0 L248 233 L108 233 L108 212 L215 212 L215 20 L0 55 Z M0 67 H86 V231 H0 Z"/>
+        </svg>
+        <span class="brand__text">Piraeus <span class="brand__rest">Technology</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <p class="tagline reveal reveal-2">Software for modern life</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="constellation" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <p class="eyebrow reveal reveal-1">Independent software studio</p>
+        <h1 id="hero-title" class="reveal reveal-2">Software for modern life</h1>
+        <p class="hero__lede reveal reveal-3">We build thoughtful, well-made apps for learning languages, planning trips and everyday life.</p>
+        <div class="hero__actions reveal reveal-4">
+          <a class="btn btn--primary" href="#apps">See our apps</a>
+          <a class="btn btn--secondary" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </section>
 
-    <p class="cta reveal reveal-3">
-      <a href="mailto:contact@piraeus.app">Contact us</a>
-    </p>
+    <section id="apps" class="section" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="apps-title">Our apps</h2>
+          <p>Small, focused apps for iOS, Android and the web.</p>
+        </div>
+
+        <ul class="app-grid">
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/tabitabi.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>TabiTabi</h3>
+                <p class="app-card__kind">Trip planner</p>
+              </div>
+            </div>
+            <p class="app-card__desc">A thoughtful, offline-friendly home for travel plans and budgets.</p>
+            <ul class="app-card__links" aria-label="Get TabiTabi">
+              <li><a href="https://tabitabi.co/" rel="noopener">Open web app</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/flippi.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>Flippi</h3>
+                <p class="app-card__kind">Flashcards</p>
+              </div>
+            </div>
+            <p class="app-card__desc">A clean, fast flashcard app that brings each card back right before you’d forget it.</p>
+            <ul class="app-card__links" aria-label="Get Flippi">
+              <li><a href="https://apps.apple.com/app/id6781045883" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.flippi" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/selpaca.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>Selpaca</h3>
+                <p class="app-card__kind">Selfie camera</p>
+              </div>
+            </div>
+            <p class="app-card__desc">A selfie camera whose filters run on the live preview, so the photo matches what you framed.</p>
+            <ul class="app-card__links" aria-label="Get Selpaca">
+              <li><a href="https://apps.apple.com/app/id6801896433" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.selpaca" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/vocabgo-es.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>VocabGo ES</h3>
+                <p class="app-card__kind">Spanish vocabulary</p>
+              </div>
+            </div>
+            <p class="app-card__desc">Spanish vocabulary practice across CEFR levels A1 to C2.</p>
+            <ul class="app-card__links" aria-label="Get VocabGo ES">
+              <li><a href="https://apps.apple.com/app/id6767120915" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.vocabgoes" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/vocabgo-jp.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>VocabGo JP</h3>
+                <p class="app-card__kind">Japanese vocabulary</p>
+              </div>
+            </div>
+            <p class="app-card__desc">Read the Japan around you: real-world words and names from signs, menus and work.</p>
+            <ul class="app-card__links" aria-label="Get VocabGo JP">
+              <li><a href="https://apps.apple.com/app/id6786580278" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.vocabgojp" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/vocabgo-gr.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>VocabGo GR</h3>
+                <p class="app-card__kind">Greek vocabulary</p>
+              </div>
+            </div>
+            <p class="app-card__desc">A vocabulary trainer for Modern Greek, from A1 through C1.</p>
+            <ul class="app-card__links" aria-label="Get VocabGo GR">
+              <li><a href="https://apps.apple.com/app/id6797664853" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.vocabgogr" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/conjugo-es.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>ConjuGo ES</h3>
+                <p class="app-card__kind">Spanish verbs</p>
+              </div>
+            </div>
+            <p class="app-card__desc">Spanish verb conjugation practice, from the present tense to the subjunctive.</p>
+            <ul class="app-card__links" aria-label="Get ConjuGo ES">
+              <li><a href="https://apps.apple.com/app/id6759270074" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.conjugoes" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/conjugo-jp.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>ConjuGo JP</h3>
+                <p class="app-card__kind">Japanese verbs</p>
+              </div>
+            </div>
+            <p class="app-card__desc">A fast Japanese verb conjugation reference and practice app that works offline.</p>
+            <ul class="app-card__links" aria-label="Get ConjuGo JP">
+              <li><a href="https://apps.apple.com/app/id6781443990" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.conjugojp" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+
+          <li class="app-card">
+            <div class="app-card__head">
+              <img class="app-card__icon" src="/apps/keigo-jp.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>KeiGo JP</h3>
+                <p class="app-card__kind">Japanese keigo</p>
+              </div>
+            </div>
+            <p class="app-card__desc">Learn and look up Japanese business keigo, with the three registers side by side.</p>
+            <ul class="app-card__links" aria-label="Get KeiGo JP">
+              <li><a href="https://apps.apple.com/app/id6787575609" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.piraeus.keigojp" rel="noopener">Google Play</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="section section--alt about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <h2 id="about-title">About Piraeus</h2>
+        <div class="about__body">
+          <p>Piraeus Technology is an independent software studio. We design, build and maintain every app ourselves.</p>
+          <p>Most of what we make starts as something we wanted to use: tools for learning a language, planning a trip, or taking a better photo. We keep each one small and focused, and we keep working on it after launch.</p>
+          <p>Questions, feedback and ideas are always welcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__panel">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Have a question about one of our apps, some feedback, or an idea? We’d love to hear from you.</p>
+          <a class="btn btn--primary" href="mailto:contact@piraeus.app">Email us</a>
+          <p class="contact__address">contact@piraeus.app</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer reveal-fade reveal-4">
-    <p>© Piraeus Technology</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="lockup" role="img" aria-label="Piraeus Technology">
+          <svg class="mark" viewBox="0 0 248 233" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M0 48 L232 0 L248 0 L248 233 L108 233 L108 212 L215 212 L215 20 L0 55 Z M0 67 H86 V231 H0 Z"/>
+          </svg>
+          <div class="wordmark" aria-hidden="true">
+            <span class="wordmark__name">Piraeus</span>
+            <span class="wordmark__sub">Technology</span>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="#apps">Apps</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://github.com/Piraeus-Technology" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">© Piraeus Technology LLC</p>
+    </div>
   </footer>
 
   <script>
     (function () {
+      const hero = document.querySelector('.hero');
       const canvas = document.getElementById('constellation');
+      if (!hero || !canvas || !canvas.getContext) return;
       const ctx = canvas.getContext('2d');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const quietElements = hero.querySelectorAll('.eyebrow, h1, .hero__lede, .btn');
 
       let particles = [];
       let w = 0, h = 0;
       let frame = null;
+      let inView = true;
 
       function layout() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -377,19 +952,20 @@
           if (p.y < 0 || p.y > h) p.vy *= -1;
         }
 
-        /* Keep the moving and reduced-motion frames equally calm behind the
-           identity and its one action. Clearing after the field is painted
-           also removes connecting lines that merely cross these zones. */
+        /* Keep the field calm behind the hero copy and its buttons. Clearing after
+           the field is painted also removes connecting lines that merely cross these
+           zones. The canvas now sits inside the hero rather than at the viewport
+           origin, so each element's rect is taken relative to the canvas's own. */
         const quietPadding = Math.min(28, Math.max(18, w * 0.015));
-        const quietElements = document.querySelectorAll('.lockup, .tagline, .cta a');
+        const origin = canvas.getBoundingClientRect();
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
         ctx.fillStyle = '#000';
         for (const element of quietElements) {
           const rect = element.getBoundingClientRect();
           ctx.fillRect(
-            rect.left - quietPadding,
-            rect.top - quietPadding,
+            rect.left - origin.left - quietPadding,
+            rect.top - origin.top - quietPadding,
             rect.width + quietPadding * 2,
             rect.height + quietPadding * 2
           );
@@ -409,9 +985,11 @@
         }
       }
 
+      /* Animate only while the hero is on screen, the tab is visible and motion is
+         allowed; otherwise leave one static frame painted. */
       function start() {
         stop();
-        if (reduceMotion.matches) {
+        if (reduceMotion.matches || document.hidden || !inView) {
           render(false);
         } else {
           frame = requestAnimationFrame(loop);
@@ -425,10 +1003,26 @@
       }
 
       let resizeTimer;
-      window.addEventListener('resize', function () {
+      function onResize() {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(rebuild, 150);
-      });
+        resizeTimer = setTimeout(function () {
+          if (canvas.clientWidth !== w || canvas.clientHeight !== h) rebuild();
+        }, 150);
+      }
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(onResize).observe(hero);
+      } else {
+        window.addEventListener('resize', onResize);
+      }
+
+      if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver(function (entries) {
+          inView = entries[entries.length - 1].isIntersecting;
+          if (inView) start();
+          else stop();
+        }).observe(hero);
+      }
 
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) stop();
@@ -441,7 +1035,7 @@
 
       rebuild();
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(rebuild);
+        document.fonts.ready.then(start);
       }
     })();
   </script>
